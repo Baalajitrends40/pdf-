@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Complete Web Development Course — KodeSchool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- GLOBAL ---------- */
+  :root{
+    --indigo:#4F46E5;
+    --coral:#FF6B6B;
+    --yellow:#FFD93D;
+    --mint:#4ECDC4;
+    --violet:#A78BFA;
+    --dark:#1E1E2F;
+    --light:#FAFAFF;
+    --muted:#6B7280;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:#E5E7EB; font-family:'Inter',sans-serif; color:var(--dark); -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .page{
+    width:210mm; height:297mm; background:var(--light);
+    margin:10mm auto; position:relative; overflow:hidden;
+    padding:14mm 12mm; page-break-after:always;
+    display:flex; flex-direction:column;
+  }
+  .page:last-child{page-break-after:auto;}
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif; line-height:1.15;}
+  p,li{font-size:10.5pt; line-height:1.55; color:#2A2A3A;}
+  .muted{color:var(--muted);}
+
+  /* ---------- PILL HEADERS ---------- */
+  .pill{
+    display:inline-block; padding:6px 16px; border-radius:999px;
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:10pt;
+    letter-spacing:.4px; color:#fff; margin-bottom:8px;
+  }
+  .pill.indigo{background:var(--indigo);}
+  .pill.coral{background:var(--coral);}
+  .pill.yellow{background:var(--yellow); color:#3A2A00;}
+  .pill.mint{background:var(--mint); color:#003B36;}
+  .pill.violet{background:var(--violet);}
+
+  .section{margin-bottom:8mm;}
+  .section h3{font-size:13pt; margin-bottom:4px;}
+  .section p{margin-bottom:4px;}
+
+  .page-title{font-size:26pt; margin-bottom:4mm;}
+  .lead{font-size:11pt; color:#3A3A4A; margin-bottom:6mm;}
+
+  /* ---------- CARDS ---------- */
+  .card{
+    border-radius:14px; padding:12px 14px; background:#fff;
+    box-shadow:0 6px 18px rgba(79,70,229,.10);
+  }
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+  .grid-6{display:grid; grid-template-columns:repeat(6,1fr); gap:8px;}
+
+  .feature{text-align:center; padding:12px 8px;}
+  .feature .em{font-size:20pt; display:block; margin-bottom:4px;}
+  .feature strong{font-family:'Poppins',sans-serif; font-size:10pt; display:block; margin-bottom:2px;}
+  .feature span{font-size:9pt; color:var(--muted);}
+
+  /* ---------- CHIPS ---------- */
+  .chip{
+    display:inline-block; padding:4px 10px; border-radius:999px;
+    font-size:8.5pt; font-weight:600; margin:2px 2px 2px 0;
+    background:#EEF0FF; color:var(--indigo);
+  }
+  .chip.c{background:#FFEEEE; color:#C0392B;}
+  .chip.y{background:#FFF8DB; color:#8A6A00;}
+  .chip.m{background:#E3FBF8; color:#00766C;}
+  .chip.v{background:#F1EBFF; color:#6D48D8;}
+
+  /* ---------- CODE ---------- */
+  .code{
+    font-family:'JetBrains Mono',monospace; font-size:9pt; line-height:1.5;
+    background:#1E1E2F; color:#E5E7EB; padding:10px 12px; border-radius:10px;
+    margin:4px 0; white-space:pre-wrap; word-break:break-word;
+  }
+  .code .tag{color:#FF8A8A;}
+  .code .str{color:#FFD93D;}
+  .code .attr{color:#4ECDC4;}
+  .code .com{color:#8A8AA0;}
+  .code .kw{color:#A78BFA;}
+
+  /* ---------- LISTS ---------- */
+  ul.clean{list-style:none; padding-left:0;}
+  ul.clean li{position:relative; padding-left:16px; margin-bottom:3px; font-size:10pt;}
+  ul.clean li::before{content:"●"; color:var(--indigo); position:absolute; left:0; font-size:7pt; top:2px;}
+  ul.coral li::before{color:var(--coral);}
+  ul.mint li::before{color:var(--mint);}
+  ul.violet li::before{color:var(--violet);}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    background:linear-gradient(135deg,#4F46E5 0%, #7A5AF0 35%, #FF6B6B 70%, #FFD93D 100%);
+    color:#fff; justify-content:space-between; padding:16mm;
+  }
+  .cover .logo{font-family:'Poppins',sans-serif; font-weight:800; font-size:13pt; letter-spacing:.5px;}
+  .cover-center{text-align:center; margin-top:auto; margin-bottom:auto;}
+  .cover h1{font-size:44pt; font-weight:800; line-height:1.05; margin-bottom:6mm; letter-spacing:-1px;}
+  .cover h2{font-size:16pt; font-weight:600; opacity:.95; margin-bottom:6mm;}
+  .cover .sub{font-size:11pt; opacity:.9; max-width:150mm; margin:0 auto;}
+  .cover .pills{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14mm;}
+  .cover .pills span{
+    background:rgba(255,255,255,.22); backdrop-filter:blur(4px);
+    padding:6px 14px; border-radius:999px; font-size:9.5pt; font-weight:600;
+    border:1px solid rgba(255,255,255,.35);
+  }
+  .cover .footer{display:flex; justify-content:space-between; font-size:9pt; opacity:.9;}
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; align-items:start; margin:6mm 0;}
+  .step{text-align:center; position:relative; padding-top:2mm;}
+  .step .bubble{
+    width:16mm; height:16mm; border-radius:50%; margin:0 auto 6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14pt; color:#fff; box-shadow:0 6px 14px rgba(0,0,0,.12);
+  }
+  .step .label{font-family:'Poppins',sans-serif; font-weight:700; font-size:8.5pt; line-height:1.2;}
+  .step .sub{font-size:7.5pt; color:var(--muted); margin-top:2px;}
+  .step:not(:last-child)::after{
+    content:""; position:absolute; top:9mm; right:-2px; width:calc(100% - 8mm);
+    border-top:2px dotted #C9CCE8; z-index:-1;
+  }
+
+  /* ---------- DIAGRAM ---------- */
+  .flow{
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    background:#fff; border-radius:12px; padding:12px; box-shadow:0 4px 14px rgba(0,0,0,.06);
+    font-size:9pt; font-weight:600; text-align:center;
+  }
+  .flow .node{flex:1; padding:8px 6px; border-radius:8px; background:#EEF0FF; color:var(--indigo);}
+  .flow .node.c2{background:#FFEEEE; color:#C0392B;}
+  .flow .node.c3{background:#FFF8DB; color:#8A6A00;}
+  .flow .node.c4{background:#E3FBF8; color:#00766C;}
+  .flow .arrow{color:#9AA0C0; font-size:12pt;}
+
+  /* ---------- COMPONENT TREE ---------- */
+  .tree{
+    font-family:'JetBrains Mono',monospace; font-size:9pt; line-height:1.6;
+    background:#F5F3FF; border-left:4px solid var(--violet); padding:10px 14px; border-radius:8px;
+    color:#3A2A80;
+  }
+
+  /* ---------- TABLE ---------- */
+  table{width:100%; border-collapse:separate; border-spacing:0; font-size:9.5pt; border-radius:12px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.06);}
+  th,td{padding:8px 10px; text-align:left;}
+  th{background:var(--indigo); color:#fff; font-family:'Poppins',sans-serif; font-size:9pt;}
+  td{background:#fff; border-top:1px solid #EEF0FF;}
+  tr:nth-child(even) td{background:#FAFAFF;}
+
+  /* ---------- PROJECT TILES ---------- */
+  .proj{
+    border-radius:12px; padding:12px; color:#fff; min-height:22mm;
+    display:flex; flex-direction:column; justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.10);
+  }
+  .proj .n{font-family:'Poppins',sans-serif; font-weight:800; font-size:8pt; opacity:.85; letter-spacing:.5px;}
+  .proj strong{font-family:'Poppins',sans-serif; font-size:10pt; margin-top:2px;}
+  .p1{background:linear-gradient(135deg,#4F46E5,#7A5AF0);}
+  .p2{background:linear-gradient(135deg,#FF6B6B,#FF9068);}
+  .p3{background:linear-gradient(135deg,#FFD93D,#FFA94D); color:#3A2A00;}
+  .p4{background:linear-gradient(135deg,#4ECDC4,#44A08D);}
+  .p5{background:linear-gradient(135deg,#A78BFA,#7A5AF0);}
+  .p6{background:linear-gradient(135deg,#1E1E2F,#4F46E5);}
+
+  /* ---------- TOOL GRID ---------- */
+  .tool{
+    background:#fff; border-radius:10px; padding:10px 6px; text-align:center;
+    font-size:8.5pt; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,.06);
+  }
+  .tool .em{display:block; font-size:14pt; margin-bottom:2px;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(135deg,#4F46E5 0%, #FF6B6B 60%, #FFD93D 100%);
+    border-radius:16px; padding:16mm 12mm; color:#fff; text-align:center;
+    box-shadow:0 14px 36px rgba(79,70,229,.30);
+  }
+  .cta h2{font-size:22pt; margin-bottom:4mm;}
+  .cta h3{font-size:12pt; font-weight:500; opacity:.95; margin-bottom:8mm;}
+  .cta .contact{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; font-size:10pt; font-weight:600;}
+  .cta .contact span{background:rgba(255,255,255,.20); padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.35);}
+
+  .qr{
+    width:26mm; height:26mm; background:#fff; border-radius:8px; margin:6mm auto 0;
+    display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:7pt; text-align:center;
+    border:2px dashed rgba(255,255,255,.6); background:rgba(255,255,255,.92);
+  }
+
+  .footer-note{font-size:8pt; color:var(--muted); text-align:center; margin-top:auto;}
+
+  /* ---------- PRINT ---------- */
+  @page{size:A4; margin:0;}
+  @media print{
+    html,body{background:#fff;}
+    .page{margin:0; box-shadow:none; width:210mm; height:297mm;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: COVER ============ -->
+<section class="page cover">
+  <div class="logo">◈ KodeSchool</div>
+
+  <div class="cover-center">
+    <h1>COMPLETE<br/>WEB DEVELOPMENT<br/>COURSE</h1>
+    <h2>From Zero to Job-Ready Developer</h2>
+    <p class="sub">Learn HTML, CSS, JavaScript, React, Node.js, Databases — and build real, production-ready websites from scratch.</p>
+    <div class="pills">
+      <span>🎓 Beginner-Friendly</span>
+      <span>💼 Placement Support</span>
+      <span>🚀 40+ Live Projects</span>
+      <span>📜 Certificate Included</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>KodeSchool</span>
+    <span>Course Brochure · 2026</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: ROADMAP ============ -->
+<section class="page">
+  <div class="pill indigo">YOUR JOURNEY</div>
+  <h2 class="page-title">Your Journey to Becoming a Web Developer</h2>
+  <p class="lead">Web development is one of the most in-demand skills in the world today. This course takes you from your very first line of code to deploying real, production-ready websites — no prior experience needed.</p>
+
+  <div class="roadmap">
+    <div class="step">
+      <div class="bubble" style="background:#4F46E5">🌐</div>
+      <div class="label">Foundations</div>
+      <div class="sub">How the web works</div>
+    </div>
+    <div class="step">
+      <div class="bubble" style="background:#FF6B6B">🧱</div>
+      <div class="label">HTML5</div>
+      <div class="sub">Structure</div>
+    </div>
+    <div class="step">
+      <div class="bubble" style="background:#FFD93D;color:#3A2A00">🎨</div>
+      <div class="label">CSS3</div>
+      <div class="sub">Responsive design</div>
+    </div>
+    <div class="step">
+      <div class="bubble" style="background:#4ECDC4">⚡</div>
+      <div class="label">JavaScript</div>
+      <div class="sub">Interactivity</div>
+    </div>
+    <div class="step">
+      <div class="bubble" style="background:#A78BFA">⚛️</div>
+      <div class="label">React</div>
+      <div class="sub">Modern frontend</div>
+    </div>
+    <div class="step">
+      <div class="bubble" style="background:#4F46E5">🚀</div>
+      <div class="label">Backend</div>
+      <div class="sub">Node + DB</div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:8mm;">
+    <div class="card feature">
+      <span class="em">💡</span>
+      <strong>Learn by Building</strong>
+      <span>40+ hands-on real-world projects</span>
+    </div>
+    <div class="card feature">
+      <span class="em">🧑‍🏫</span>
+      <strong>Mentor-Led Sessions</strong>
+      <span>Industry-experienced trainers</span>
+    </div>
+    <div class="card feature">
+      <span class="em">💼</span>
+      <strong>Career Support</strong>
+      <span>Resume + interview preparation</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8mm; background:linear-gradient(135deg,#EEF0FF,#FFF0F0);">
+    <h3 style="margin-bottom:4px;">By the end of this course, you will…</h3>
+    <div class="grid-2">
+      <ul class="clean">
+        <li>Build complete websites from scratch</li>
+        <li>Design fully responsive layouts</li>
+        <li>Create interactive UIs with React</li>
+        <li>Work confidently with Git &amp; GitHub</li>
+      </ul>
+      <ul class="clean coral">
+        <li>Build and deploy REST APIs</li>
+        <li>Store and query data in databases</li>
+        <li>Deploy real apps to the internet</li>
+        <li>Apply for junior developer roles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 3: WEB + HTML ============ -->
+<section class="page">
+  <div class="pill indigo">MODULE 1</div>
+  <h2 class="page-title" style="font-size:20pt;">How the Web Actually Works</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="color:var(--indigo); margin-bottom:4px;">What is the Internet?</h4>
+      <p>The Internet is a global network of computers that talk to each other. When you type a URL, your browser sends a <strong>request</strong> to a <strong>server</strong>, which returns a <strong>response</strong> — usually an HTML file.</p>
+      <p style="margin-top:4px;"><strong>Client</strong> = your browser (frontend) · <strong>Server</strong> = the computer hosting the site (backend).</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--indigo); margin-bottom:4px;">Key Terms</h4>
+      <span class="chip">URL</span>
+      <span class="chip c">DNS</span>
+      <span class="chip y">HTTP / HTTPS</span>
+      <span class="chip m">Hosting</span>
+      <span class="chip v">Browser</span>
+      <p style="margin-top:6px; font-size:9.5pt;">
+        <strong>DNS</strong> is the phonebook of the internet, translating names to IP addresses. <strong>HTTPS</strong> is the secure version of HTTP used by modern sites.
+      </p>
+    </div>
+  </div>
+
+  <div class="flow" style="margin:8px 0 12px;">
+    <div class="node">🧑 Your Browser</div>
+    <div class="arrow">→</div>
+    <div class="node c2">📡 DNS + Server</div>
+    <div class="arrow">→</div>
+    <div class="node c3">📦 HTML / CSS / JS</div>
+    <div class="arrow">→</div>
+    <div class="node c4">🖥️ Your Screen</div>
+  </div>
+
+  <div class="pill coral">MODULE 2</div>
+  <h2 class="page-title" style="font-size:20pt;">HTML5 — The Skeleton of the Web</h2>
+  <p class="lead" style="margin-bottom:4mm;">HTML (HyperText Markup Language) defines the <strong>structure</strong> of every website — headings, paragraphs, images, buttons, and links.</p>
+
+  <div class="grid-2">
+    <div>
+      <h4 style="margin-bottom:4px;">Anatomy of an HTML Element</h4>
+      <div class="code"><span class="tag">&lt;h1</span> <span class="attr">class</span>=<span class="str">"title"</span><span class="tag">&gt;</span>Hello, World!<span class="tag">&lt;/h1&gt;</span></div>
+      <ul class="clean coral" style="margin-top:6px;">
+        <li><code>&lt;h1&gt;</code> — opening tag</li>
+        <li><code>Hello, World!</code> — content</li>
+        <li><code>&lt;/h1&gt;</code> — closing tag</li>
+        <li><code>class="title"</code> — attribute</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom:4px;">You'll Learn</h4>
+      <ul class="clean coral">
+        <li>Semantic tags: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code></li>
+        <li>Forms, inputs &amp; buttons</li>
+        <li>Images, links, lists &amp; tables</li>
+        <li>Accessibility (a11y) best practices</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:6mm; background:#FFF8DB;">
+    <strong style="font-family:'Poppins',sans-serif;">Mini Project 🎯</strong>
+    <p>Build your very own <strong>personal profile page</strong> using semantic HTML.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 4: CSS ============ -->
+<section class="page">
+  <div class="pill yellow">MODULE 3</div>
+  <h2 class="page-title">CSS3 — Styling &amp; Layout</h2>
+  <p class="lead">CSS (Cascading Style Sheets) controls <strong>how HTML looks</strong> — colors, fonts, spacing, layout, and animations. It turns plain structure into beautiful interfaces.</p>
+
+  <div class="grid-2" style="margin-bottom:6mm;">
+    <div class="card" style="background:#F5F5F5;">
+      <strong style="font-size:9pt; color:var(--muted);">WITHOUT CSS</strong>
+      <p style="font-family:serif; font-size:12pt; margin-top:6px;">Hello World</p>
+      <p style="font-family:serif;">Plain black text on white.</p>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#4F46E5,#FF6B6B); color:#fff;">
+      <strong style="font-size:9pt; opacity:.8;">WITH CSS</strong>
+      <p style="font-family:'Poppins',sans-serif; font-weight:800; font-size:16pt; margin-top:6px;">Hello World</p>
+      <p style="opacity:.95;">Beautiful typography, colors &amp; spacing.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h4 style="margin-bottom:4px;">You'll Master</h4>
+      <ul class="clean">
+        <li>Selectors, colors &amp; Google Fonts</li>
+        <li><strong>Box Model</strong> — margin, border, padding, content</li>
+        <li><strong>Flexbox</strong> — 1D layouts</li>
+        <li><strong>CSS Grid</strong> — 2D layouts</li>
+        <li>Media queries &amp; responsive design</li>
+        <li>Animations &amp; transitions</li>
+        <li>CSS variables &amp; modern features</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom:4px;">Code Snippet</h4>
+      <div class="code"><span class="tag">.card</span> {
+  <span class="attr">display</span>: <span class="kw">flex</span>;
+  <span class="attr">gap</span>: <span class="str">16px</span>;
+  <span class="attr">border-radius</span>: <span class="str">16px</span>;
+  <span class="attr">background</span>: <span class="kw">linear-gradient</span>(
+    <span class="str">135deg</span>, <span class="str">#4F46E5</span>, <span class="str">#FF6B6B</span>
+  );
+}</div>
+      <div class="card" style="margin-top:6px; background:#E3FBF8;">
+        <strong style="font-family:'Poppins',sans-serif;">Mini Project 🎯</strong>
+        <p>Style your profile page into a fully responsive landing page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5: JAVASCRIPT ============ -->
+<section class="page">
+  <div class="pill mint">MODULE 4</div>
+  <h2 class="page-title">JavaScript — Making the Web Alive</h2>
+  <p class="lead">JavaScript makes websites <strong>interactive</strong> — clicking buttons, submitting forms, loading data, playing games. It is the only programming language browsers natively understand.</p>
+
+  <div class="grid-2">
+    <div>
+      <h4 style="margin-bottom:4px;">You'll Learn</h4>
+      <ul class="clean mint">
+        <li>Variables, data types, functions &amp; loops</li>
+        <li><strong>DOM manipulation</strong> — change the page live</li>
+        <li>Events — clicks, input, scroll</li>
+        <li>ES6+ — arrow functions, <code>let</code>/<code>const</code>, destructuring</li>
+        <li>Async JS — promises, <code>async/await</code></li>
+        <li>Fetch API &amp; working with JSON</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom:4px;">Sample Interaction</h4>
+      <div class="code"><span class="kw">document</span>.<span class="attr">querySelector</span>(<span class="str">'#btn'</span>)
+  .<span class="attr">addEventListener</span>(<span class="str">'click'</span>, () =&gt; {
+    <span class="kw">document</span>.<span class="attr">querySelector</span>(<span class="str">'#msg'</span>)
+      .<span class="attr">textContent</span> = <span class="str">'You clicked me!'</span>;
+  });</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:6mm;">
+    <h4 style="margin-bottom:6px;">Real-World Uses</h4>
+    <div class="grid-6">
+      <div class="feature"><span class="em">🎮</span><span>Games</span></div>
+      <div class="feature"><span class="em">📊</span><span>Live Charts</span></div>
+      <div class="feature"><span class="em">🛒</span><span>Shopping Cart</span></div>
+      <div class="feature"><span class="em">💬</span><span>Chats</span></div>
+      <div class="feature"><span class="em">🌙</span><span>Dark Mode</span></div>
+      <div class="feature"><span class="em">🔔</span><span>Notifications</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:6mm; background:#E3FBF8;">
+    <strong style="font-family:'Poppins',sans-serif;">Mini Project 🎯</strong>
+    <p>Build an <strong>interactive quiz application</strong> with scoring &amp; dynamic questions.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 6: REACT + BACKEND ============ -->
+<section class="page">
+  <div class="pill violet">MODULE 5</div>
+  <h2 class="page-title" style="font-size:20pt;">React — Modern Frontend Engineering</h2>
+  <p class="lead" style="margin-bottom:4mm;">React is a JavaScript library by Meta for building fast, component-based user interfaces. Used by Instagram, Netflix and Airbnb.</p>
+
+  <div class="grid-2">
+    <div>
+      <h4 style="margin-bottom:4px;">You'll Learn</h4>
+      <ul class="clean violet">
+        <li>Components &amp; props</li>
+        <li>State &amp; hooks (<code>useState</code>, <code>useEffect</code>)</li>
+        <li>Routing with React Router</li>
+        <li>Controlled forms</li>
+        <li>Fetching API data</li>
+        <li>Context API for global state</li>
+        <li>Building &amp; deploying a React app</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom:4px;">Component Tree</h4>
+      <div class="tree">&lt;App&gt;
+ ├── &lt;Navbar /&gt;
+ ├── &lt;Hero /&gt;
+ ├── &lt;ProductList /&gt;
+ │    └── &lt;ProductCard /&gt; × n
+ └── &lt;Footer /&gt;</div>
+    </div>
+  </div>
+
+  <div class="pill indigo" style="margin-top:6mm;">MODULE 6</div>
+  <h2 class="page-title" style="font-size:20pt;">Backend — Node.js, Express &amp; Databases</h2>
+  <p class="lead" style="margin-bottom:4mm;">The backend is the server-side — it stores data, authenticates users, and runs the logic you don't want in the browser.</p>
+
+  <div class="grid-2">
+    <div>
+      <h4 style="margin-bottom:4px;">You'll Learn</h4>
+      <ul class="clean">
+        <li><strong>Node.js</strong> — JavaScript on the server</li>
+        <li><strong>Express.js</strong> — building REST APIs</li>
+        <li><strong>Databases</strong> — MongoDB &amp; PostgreSQL</li>
+        <li>Authentication — JWT, sessions, hashing</li>
+        <li>CRUD — Create, Read, Update, Delete</li>
+        <li>Environment variables &amp; deployment</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="margin-bottom:4px;">Stack Diagram</h4>
+      <div class="flow" style="flex-direction:column; gap:6px; padding:14px;">
+        <div class="node" style="width:100%;">⚛️ React Frontend</div>
+        <div class="arrow">⇅</div>
+        <div class="node c2" style="width:100%;">🌐 REST API (Express)</div>
+        <div class="arrow">⇅</div>
+        <div class="node c4" style="width:100%;">🗄️ MongoDB / PostgreSQL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:6mm; background:#F1EBFF;">
+    <strong style="font-family:'Poppins',sans-serif;">Capstone Project 🏆</strong>
+    <p>Build a complete <strong>MERN task manager</strong> with authentication, database, and deployment.</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 7: TOOLS + PROJECTS ============ -->
+<section class="page">
+  <div class="pill coral">TOOLS YOU'LL USE</div>
+  <h2 class="page-title" style="font-size:22pt;">Professional Developer Toolkit</h2>
+
+  <div class="grid-6" style="margin-bottom:6mm;">
+    <div class="tool"><span class="em">📝</span>VS Code</div>
+    <div class="tool"><span class="em">🐙</span>Git &amp; GitHub</div>
+    <div class="tool"><span class="em">🛠️</span>DevTools</div>
+    <div class="tool"><span class="em">🎨</span>Figma</div>
+    <div class="tool"><span class="em">📮</span>Postman</div>
+    <div class="tool"><span class="em">🚀</span>Vercel</div>
+    <div class="tool"><span class="em">📦</span>npm</div>
+    <div class="tool"><span class="em">🌬️</span>Tailwind</div>
+    <div class="tool"><span class="em">🍃</span>MongoDB</div>
+    <div class="tool"><span class="em">🔥</span>Firebase</div>
+    <div class="tool"><span class="em">🧪</span>Jest</div>
+    <div class="tool"><span class="em">✅</span>ESLint</div>
+  </div>
+
+  <div class="pill coral" style="background:#4F46E5;">PROJECTS YOU'LL BUILD</div>
+  <h2 class="page-title" style="font-size:22pt;">Hands-On Real Projects</h2>
+
+  <div class="grid-3" style="margin-bottom:6mm;">
+    <div class="proj p1"><span class="n">PROJECT 01</span><strong>Portfolio Website</strong></div>
+    <div class="proj p2"><span class="n">PROJECT 02</span><strong>Weather Dashboard (API)</strong></div>
+    <div class="proj p3"><span class="n">PROJECT 03</span><strong>E-Commerce Cart App</strong></div>
+    <div class="proj p4"><span class="n">PROJECT 04</span><strong>Notes App (Full Stack)</strong></div>
+    <div class="proj p5"><span class="n">PROJECT 05</span><strong>Chat Application</strong></div>
+    <div class="proj p6"><span class="n">PROJECT 06</span><strong>Task Manager (MERN)</strong></div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#EEF0FF,#E3FBF8);">
+    <h3 style="margin-bottom:6px;">Career Pathways</h3>
+    <div class="grid-3" style="gap:6px;">
+      <div class="feature"><span class="em">💻</span><strong>Frontend Developer</strong></div>
+      <div class="feature"><span class="em">🧩</span><strong>Full-Stack Developer</strong></div>
+      <div class="feature"><span class="em">⚛️</span><strong>React Developer</strong></div>
+      <div class="feature"><span class="em">🎨</span><strong>Web Designer</strong></div>
+      <div class="feature"><span class="em">🛠️</span><strong>Web App Engineer</strong></div>
+      <div class="feature"><span class="em">🚀</span><strong>Freelance Developer</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 8: DETAILS + CTA ============ -->
+<section class="page">
+  <div class="pill indigo">COURSE DETAILS</div>
+  <h2 class="page-title" style="font-size:22pt;">Everything You Need to Know</h2>
+
+  <div class="grid-4" style="margin-bottom:6mm;">
+    <div class="card feature"><span class="em">🕒</span><strong>12–16 Weeks</strong><span>Duration</span></div>
+    <div class="card feature"><span class="em">👨‍🎓</span><strong>Beginner → Pro</strong><span>Level</span></div>
+    <div class="card feature"><span class="em">💻</span><strong>Live Online / Offline</strong><span>Format</span></div>
+    <div class="card feature"><span class="em">📜</span><strong>Verified</strong><span>Certificate</span></div>
+  </div>
+
+  <div class="card" style="margin-bottom:6mm;">
+    <h4 style="margin-bottom:4px;">Prerequisites</h4>
+    <p>Basic computer literacy. <strong>No coding experience needed</strong> — we start from absolute zero.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:6mm; background:linear-gradient(135deg,#F1EBFF,#EEF0FF);">
+    <h4 style="margin-bottom:4px;">Placement Support</h4>
+    <ul class="clean violet">
+      <li>Resume building &amp; LinkedIn optimization</li>
+      <li>GitHub portfolio review</li>
+      <li>Mock technical interviews</li>
+      <li>Job referrals &amp; interview scheduling</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <h2>Ready to become a Web Developer?</h2>
+    <h3>Enroll today — limited seats per batch.</h3>
+    <div class="contact">
+      <span>📞 Call: +91 XXXXX XXXXX</span>
+      <span>📧 Email: hello@kodeschool.com</span>
+      <span>🌐 www.kodeschool.com</span>
+    </div>
+    <div class="qr">Scan to<br/>enroll</div>
+  </div>
+
+  <div class="footer-note" style="margin-top:8mm;">
+    © 2026 KodeSchool · Complete Web Development Course Brochure · v1.0
+  </div>
+</section>
+
+</body>
+</html>
